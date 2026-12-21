@@ -1,11 +1,8 @@
 import passport from "passport";
-import { Strategy as LocalStrategy } from "passport-local";
 import session from "express-session";
 import type { Express, RequestHandler } from "express";
 import connectPg from "connect-pg-simple";
-import bcrypt from "bcryptjs";
 import { authStorage } from "./storage";
-import { User } from "@shared/models/auth";
 import { randomBytes } from "crypto";
 import { pool } from "../../db";
 
@@ -36,7 +33,8 @@ export function getSession() {
     saveUninitialized: false,
     cookie: {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
+      secure: process.env.NODE_ENV === "production" ? true : "auto",
+      sameSite: "lax",
       maxAge: sessionTtl,
     },
   });
@@ -45,22 +43,15 @@ export function getSession() {
 export async function setupAuth(app: Express) {
   app.set("trust proxy", 1);
   app.use(getSession());
+  if (process.env.NODE_ENV !== "production") {
+    // The v0 preview embeds the app in a cross-site iframe, which only sends SameSite=None cookies.
+    app.use((req, _res, next) => {
+      if (req.secure && req.session) req.session.cookie.sameSite = "none";
+      next();
+    });
+  }
   app.use(passport.initialize());
   app.use(passport.session());
-
-  passport.use(
-    new LocalStrategy({ usernameField: "email" }, async (email, password, done) => {
-      try {
-        const user = await authStorage.getUserByEmail(email);
-        if (!user || !(await bcrypt.compare(password, user.password))) {
-          return done(null, false, { message: "Invalid email or password" });
-        }
-        return done(null, user);
-      } catch (err) {
-        return done(err);
-      }
-    })
-  );
 
   passport.serializeUser((user: any, done) => {
     done(null, user.id);

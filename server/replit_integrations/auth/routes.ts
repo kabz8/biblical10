@@ -1,37 +1,63 @@
 import type { Express } from "express";
-import passport from "passport";
-import bcrypt from "bcryptjs";
+import { randomBytes } from "crypto";
+import { z } from "zod";
+import type { User } from "@shared/models/auth";
 import { authStorage } from "./storage";
-import { isAuthenticated } from "./replitAuth";
+import { verifySupabaseToken } from "../../supabase";
+
+const sessionBodySchema = z.object({ accessToken: z.string().min(1).max(4096) });
+
+export function toPublicUser(user: User) {
+  const { password: _password, ...publicUser } = user;
+  return publicUser;
+}
+
+async function findOrCreateLocalUser(supabaseUser: NonNullable<Awaited<ReturnType<typeof verifySupabaseToken>>>) {
+  const byId = await authStorage.getUser(supabaseUser.id);
+  if (byId) return byId;
+
+  const email = supabaseUser.email?.toLowerCase();
+  if (!email) return null;
+
+  // Only link to a pre-existing account once Supabase has verified the email address.
+  const existing = await authStorage.getUserByEmail(email);
+  if (existing) {
+    return supabaseUser.email_confirmed_at ? existing : null;
+  }
+
+  const metadata = supabaseUser.user_metadata ?? {};
+  return authStorage.upsertUser({
+    id: supabaseUser.id,
+    email,
+    // Passwords are managed by Supabase Auth; this value can never match a login attempt.
+    password: `supabase:${randomBytes(16).toString("hex")}`,
+    firstName: typeof metadata.first_name === "string" ? metadata.first_name.slice(0, 100) : null,
+    lastName: typeof metadata.last_name === "string" ? metadata.last_name.slice(0, 100) : null,
+  });
+}
 
 export function registerAuthRoutes(app: Express): void {
-  app.post("/api/register", async (req, res) => {
-    try {
-      const { email, password, firstName, lastName } = req.body;
-      const existingUser = await authStorage.getUserByEmail(email);
-      if (existingUser) {
-        return res.status(400).json({ message: "User already exists" });
-      }
-
-      const hashedPassword = await bcrypt.hash(password, 10);
-      const user = await authStorage.upsertUser({
-        email,
-        password: hashedPassword,
-        firstName,
-        lastName,
-      });
-
-      req.login(user, (err) => {
-        if (err) return res.status(500).json({ message: "Login failed after registration" });
-        res.status(201).json(user);
-      });
-    } catch (error) {
-      res.status(500).json({ message: "Registration failed" });
+  app.post("/api/auth/session", async (req, res, next) => {
+    const parsed = sessionBodySchema.safeParse(req.body);
+    if (!parsed.success) {
+      return res.status(400).json({ message: "Invalid request" });
     }
-  });
-
-  app.post("/api/login", passport.authenticate("local"), (req, res) => {
-    res.json(req.user);
+    try {
+      const supabaseUser = await verifySupabaseToken(parsed.data.accessToken);
+      if (!supabaseUser) {
+        return res.status(401).json({ message: "Unauthorized" });
+      }
+      const user = await findOrCreateLocalUser(supabaseUser);
+      if (!user) {
+        return res.status(403).json({ message: "Please confirm your email address first." });
+      }
+      req.login(user, (err) => {
+        if (err) return next(err);
+        res.json(toPublicUser(user));
+      });
+    } catch (err) {
+      next(err);
+    }
   });
 
   app.post("/api/logout", (req, res, next) => {
@@ -42,9 +68,9 @@ export function registerAuthRoutes(app: Express): void {
   });
 
   app.get("/api/auth/user", (req, res) => {
-    if (!req.isAuthenticated()) {
+    if (!req.isAuthenticated() || !req.user) {
       return res.status(401).json({ message: "Unauthorized" });
     }
-    res.json(req.user);
+    res.json(toPublicUser(req.user as User));
   });
 }

@@ -14,6 +14,7 @@ import Dashboard from "@/pages/dashboard";
 import CoursePlayer from "@/pages/course-player";
 import AdminDashboard from "@/pages/admin-dashboard";
 import AuthPage from "@/pages/auth-page";
+import AuthCallbackPage from "@/pages/auth-callback";
 import GenericPage from "@/pages/generic-page";
 import WorshipPage from "@/pages/faith/worship";
 import ReadingPage from "@/pages/faith/reading";
@@ -36,6 +37,7 @@ function Router() {
       <Switch>
         <Route path="/" component={Home} />
         <Route path="/auth" component={AuthPage} />
+        <Route path="/auth/callback" component={AuthCallbackPage} />
         <Route path="/courses/:slug" component={CourseLanding} />
         <Route path="/dashboard" component={Dashboard} />
         <Route path="/learn/:slug" component={CoursePlayer} />
