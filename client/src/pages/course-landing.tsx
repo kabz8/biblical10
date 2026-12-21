@@ -42,7 +42,7 @@ export default function CourseLanding() {
 
   const handleEnroll = () => {
     if (!isAuthenticated) {
-      window.location.href = "/api/login";
+      navigate("/auth");
       return;
     }
     enrollMutation.mutate(course.id);
