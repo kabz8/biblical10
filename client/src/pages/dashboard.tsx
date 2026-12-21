@@ -4,6 +4,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { useEnrollments } from "@/hooks/use-enrollments";
 import { useProgress } from "@/hooks/use-progress";
 import { Progress } from "@/components/ui/progress";
+import { MyContributions } from "@/components/my-contributions";
 import { PlayCircle, BookOpen, CheckCircle } from "lucide-react";
 
 export default function Dashboard() {
@@ -18,7 +19,7 @@ export default function Dashboard() {
   return (
     <div className="container mx-auto px-4 py-12">
       <div className="mb-12">
-        <h1 className="text-4xl font-bold mb-2">Welcome back, {user?.firstName}! 👋</h1>
+        <h1 className="text-4xl font-bold mb-2">Welcome back, {user?.firstName}!</h1>
         <p className="text-muted-foreground text-lg">Pick up right where you left off.</p>
       </div>
 
@@ -77,6 +78,8 @@ export default function Dashboard() {
               })}
             </div>
           )}
+
+          <MyContributions />
         </div>
 
         {/* Sidebar - Stats & Achievements */}

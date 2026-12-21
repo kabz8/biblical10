@@ -6,7 +6,7 @@ import {
 } from "@shared/schema";
 import { z } from "zod";
 import { createInsertSchema } from "drizzle-zod";
-import { eq, and, asc, inArray } from "drizzle-orm";
+import { eq, and, asc, desc, inArray } from "drizzle-orm";
 
 type InsertTrack = typeof tracks.$inferInsert;
 type InsertCourse = typeof courses.$inferInsert;
@@ -25,7 +25,7 @@ export interface IStorage {
   createCourse(course: InsertCourse): Promise<Course>;
   
   // Enrollments
-  getEnrollments(userId: string): Promise<Enrollment[]>;
+  getEnrollments(userId: string): Promise<(Enrollment & { course: Course })[]>;
   createEnrollment(userId: string, courseId: number): Promise<Enrollment>;
   
   // Progress
@@ -35,6 +35,7 @@ export interface IStorage {
   // Activity Submissions
   createActivitySubmission(submission: InsertActivitySubmission): Promise<ActivitySubmission>;
   getActivitySubmissions(type: string): Promise<ActivitySubmission[]>;
+  getUserSubmissions(userId: string): Promise<ActivitySubmission[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -75,8 +76,13 @@ export class DatabaseStorage implements IStorage {
     return newCourse;
   }
 
-  async getEnrollments(userId: string): Promise<Enrollment[]> {
-    return await db.select().from(enrollments).where(eq(enrollments.userId, userId));
+  async getEnrollments(userId: string): Promise<(Enrollment & { course: Course })[]> {
+    const rows = await db
+      .select({ enrollment: enrollments, course: courses })
+      .from(enrollments)
+      .innerJoin(courses, eq(enrollments.courseId, courses.id))
+      .where(eq(enrollments.userId, userId));
+    return rows.map((row) => ({ ...row.enrollment, course: row.course }));
   }
 
   async createEnrollment(userId: string, courseId: number): Promise<Enrollment> {
@@ -102,6 +108,10 @@ export class DatabaseStorage implements IStorage {
   async createActivitySubmission(submission: InsertActivitySubmission): Promise<ActivitySubmission> {
     const [newSubmission] = await db.insert(activitySubmissions).values(submission).returning();
     return newSubmission;
+  }
+
+  async getUserSubmissions(userId: string): Promise<ActivitySubmission[]> {
+    return await db.select().from(activitySubmissions).where(eq(activitySubmissions.userId, userId)).orderBy(desc(activitySubmissions.submittedAt));
   }
 
   async getActivitySubmissions(type: string): Promise<ActivitySubmission[]> {

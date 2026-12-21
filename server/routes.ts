@@ -8,6 +8,16 @@ import { isAuthenticated } from "./replit_integrations/auth/replitAuth";
 
 import { insertActivitySubmissionSchema } from "@shared/schema";
 
+const ACTIVITY_TYPES = [
+  "pray-along",
+  "game-along",
+  "sing-along",
+  "testimony-along",
+  "reflect-along",
+  "read-along",
+  "donate",
+];
+
 export async function registerRoutes(
   httpServer: Server,
   app: Express
@@ -18,6 +28,10 @@ export async function registerRoutes(
   // Register Auth Routes
   registerAuthRoutes(app);
 
+  app.get("/api/my/submissions", isAuthenticated, async (req: any, res) => {
+    res.json(await storage.getUserSubmissions(req.user.id));
+  });
+
   app.get("/api/activity-submissions/:type", async (req, res) => {
     const submissions = await storage.getActivitySubmissions(req.params.type);
     res.json(submissions);
@@ -26,9 +40,18 @@ export async function registerRoutes(
   app.post("/api/activity-submissions", isAuthenticated, async (req: any, res) => {
     try {
       const data = insertActivitySubmissionSchema.parse({
-        ...req.body,
+        title: req.body?.title,
+        content: req.body?.content,
+        mediaUrl: req.body?.mediaUrl ?? null,
+        activityType: req.body?.activityType,
         userId: req.user.id
       });
+      if (!ACTIVITY_TYPES.includes(data.activityType)) {
+        return res.status(400).json({ message: "Unknown activity type" });
+      }
+      if (data.title.length > 200 || data.content.length > 5000) {
+        return res.status(400).json({ message: "Title or content is too long" });
+      }
       const submission = await storage.createActivitySubmission(data);
       res.status(201).json(submission);
     } catch (err) {

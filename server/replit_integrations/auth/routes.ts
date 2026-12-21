@@ -12,7 +12,7 @@ export function toPublicUser(user: User) {
   return publicUser;
 }
 
-async function findOrCreateLocalUser(supabaseUser: NonNullable<Awaited<ReturnType<typeof verifySupabaseToken>>>) {
+export async function findOrCreateLocalUser(supabaseUser: NonNullable<Awaited<ReturnType<typeof verifySupabaseToken>>>) {
   const byId = await authStorage.getUser(supabaseUser.id);
   if (byId) return byId;
 

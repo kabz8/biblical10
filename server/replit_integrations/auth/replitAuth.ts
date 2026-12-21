@@ -5,6 +5,8 @@ import connectPg from "connect-pg-simple";
 import { authStorage } from "./storage";
 import { randomBytes } from "crypto";
 import { pool } from "../../db";
+import { verifySupabaseToken } from "../../supabase";
+import { findOrCreateLocalUser } from "./routes";
 
 const devSessionSecret = randomBytes(32).toString("hex");
 
@@ -67,9 +69,27 @@ export async function setupAuth(app: Express) {
   });
 }
 
-export const isAuthenticated: RequestHandler = (req, res, next) => {
+/**
+ * Accepts either the server session cookie or a Supabase access token sent as a Bearer header.
+ * The token path is stateless, so it keeps working when cookies are blocked (embedded previews,
+ * third-party contexts) or when requests land on different serverless instances.
+ */
+export const isAuthenticated: RequestHandler = async (req, res, next) => {
   if (req.isAuthenticated()) {
     return next();
+  }
+  const header = req.headers.authorization;
+  if (header?.startsWith("Bearer ")) {
+    try {
+      const supabaseUser = await verifySupabaseToken(header.slice(7).trim());
+      const user = supabaseUser ? await findOrCreateLocalUser(supabaseUser) : null;
+      if (user) {
+        (req as any).user = user;
+        return next();
+      }
+    } catch (err) {
+      return next(err);
+    }
   }
   res.status(401).json({ message: "Unauthorized" });
 };
