@@ -75,7 +75,7 @@ export function Pillars() {
     },
     {
       title: "Grow",
-      body: "Daily reading, worship, meditation and prayer to keep your heart anchored while your habits change.",
+      body: "Daily reading, worship, reflection and prayer to keep your heart anchored while your habits change.",
       href: "#community",
       cta: "Explore faith activities",
     },

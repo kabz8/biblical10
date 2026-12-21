@@ -20,7 +20,7 @@ export function CoursesSection({ courses }: { courses: Course[] }) {
           <div className="flex flex-col gap-3 max-w-2xl">
             <p className="text-sm font-medium tracking-widest uppercase text-primary">Courses</p>
             <h2 id="courses-heading" className="text-4xl md:text-5xl font-black tracking-tight text-balance">
-              Four tracks. One faithful path with money.
+              Four tracks. One faithful path with finances.
             </h2>
             <p className="text-lg text-muted-foreground leading-relaxed">
               Start with the foundations or jump to the track that meets you where you are.

@@ -6,9 +6,9 @@ import { ScrollText, Play, Clock, Pause, Heart, Brain, Shield, Sunrise, Moon, Wi
 import { useActionCTA } from "@/hooks/use-action-cta";
 
 const techniques = [
-  { icon: <Brain className="w-7 h-7" />, title: "Lectio Divina", subtitle: "Sacred Reading", desc: "A 4-step method: Read, Meditate, Pray, Contemplate. Slowly absorb a short scripture passage and let God speak personally.", steps: ["Read the passage slowly 3 times", "Meditate on one word or phrase that stands out", "Pray from what stirred your heart", "Sit in silent contemplation before God"], color: "bg-purple-100 text-purple-700" },
-  { icon: <Wind className="w-7 h-7" />, title: "Breath Prayer", subtitle: "Ancient Practice", desc: "Link a short scripture to your breathing rhythm. Inhale God's promise, exhale your worry. Simple but profoundly effective.", steps: ["Choose a short scripture phrase", "Inhale slowly while meditating on the first half", "Exhale while meditating on the second half", "Repeat for 5-10 minutes"], color: "bg-blue-100 text-blue-700" },
-  { icon: <ScrollText className="w-7 h-7" />, title: "Scripture Mutteration", subtitle: "Hebraic Practice", desc: "The Hebrew word 'meditate' in Joshua 1:8 means 'to mutter'. Speak scripture softly and repeatedly until it becomes part of you.", steps: ["Choose one verse for the day", "Write it out by hand 3 times", "Speak it softly throughout the day", "Journal how it applies to your finances"], color: "bg-green-100 text-green-700" },
+  { icon: <Brain className="w-7 h-7" />, title: "Lectio Divina", subtitle: "Sacred Reading", desc: "A 4-step method: Read, Reflect, Pray, Contemplate. Slowly absorb a short scripture passage and let God speak personally.", steps: ["Read the passage slowly 3 times", "Reflect on one word or phrase that stands out", "Pray from what stirred your heart", "Sit in silent contemplation before God"], color: "bg-purple-100 text-purple-700" },
+  { icon: <Wind className="w-7 h-7" />, title: "Breath Prayer", subtitle: "Ancient Practice", desc: "Link a short scripture to your breathing rhythm. Inhale God's promise, exhale your worry. Simple but profoundly effective.", steps: ["Choose a short scripture phrase", "Inhale slowly while reflecting on the first half", "Exhale while reflecting on the second half", "Repeat for 5-10 minutes"], color: "bg-blue-100 text-blue-700" },
+  { icon: <ScrollText className="w-7 h-7" />, title: "Scripture Mutteration", subtitle: "Hebraic Practice", desc: "The Hebrew word hagah in Joshua 1:8 means 'to mutter'. Speak scripture softly and repeatedly until it becomes part of you.", steps: ["Choose one verse for the day", "Write it out by hand 3 times", "Speak it softly throughout the day", "Journal how it applies to your finances"], color: "bg-green-100 text-green-700" },
   { icon: <Shield className="w-7 h-7" />, title: "Contemplative Silence", subtitle: "Centering Prayer", desc: "In the silence, God speaks most clearly. Set aside distractions and simply present yourself before God without agenda.", steps: ["Find a quiet, comfortable space", "Set a 15-minute timer", "When thoughts come, gently return to a centering word", "End with a short prayer of thanks"], color: "bg-amber-100 text-amber-700" },
 ];
 
@@ -33,12 +33,12 @@ const weekTheme = {
 };
 
 const scriptures = [
-  { ref: "Joshua 1:8", text: "Keep this Book of the Law always on your lips; meditate on it day and night...", benefit: "Promises prosperity and success as a direct result of meditation" },
-  { ref: "Psalm 1:2-3", text: "...whose delight is in the law of the Lord, and who meditates on his law day and night.", benefit: "The meditating person becomes like a fruitful, well-watered tree" },
-  { ref: "Psalm 119:97", text: "Oh, how I love your law! I meditate on it all day long.", benefit: "David's secret to supernatural wisdom — meditation, not just reading" },
+  { ref: "Joshua 1:8 (NCV)", text: "Always remember what is written in the Book of the Teachings. Study it day and night...", benefit: "Promises prosperity and success as a direct result of reflection" },
+  { ref: "Psalm 1:2-3 (NCV)", text: "They love the Lord's teachings, and they think about those teachings day and night.", benefit: "The reflecting person becomes like a fruitful, well-watered tree" },
+  { ref: "Psalm 119:97 (NCV)", text: "How I love your teachings! I think about them all day long.", benefit: "David's secret to supernatural wisdom — reflection, not just reading" },
 ];
 
-export default function MeditationPage() {
+export default function ReflectionPage() {
   const [playing, setPlaying] = useState(false);
   const { startActivity, joinSession, joinCommunity } = useActionCTA();
 
@@ -47,9 +47,9 @@ export default function MeditationPage() {
       <section className="bg-foreground text-background py-16 text-center">
         <div className="container mx-auto px-4">
           <ScrollText className="w-14 h-14 text-primary mx-auto mb-4" />
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">Meditation</h1>
+          <h1 className="text-4xl md:text-5xl font-bold mb-4">Reflection</h1>
           <p className="text-lg text-background/70 max-w-2xl mx-auto">
-            Practice the ancient art of biblical meditation — stilling your mind, immersing in God's Word, and receiving divine clarity
+            Practice the ancient art of biblical reflection — stilling your mind, immersing in God's Word, and receiving divine clarity
           </p>
         </div>
       </section>
@@ -74,10 +74,10 @@ export default function MeditationPage() {
                 ))}
               </div>
               <div className="flex gap-3">
-                <Button className="flex-1 font-bold rounded-full" onClick={() => startActivity("Week Meditation Series")}>
+                <Button className="flex-1 font-bold rounded-full" onClick={() => startActivity("Week Reflection Series")}>
                   <Play className="w-4 h-4 mr-2" />Start Series
                 </Button>
-                <Button variant="outline" className="flex-1 rounded-full" onClick={() => joinSession("Week Meditation Group")}>
+                <Button variant="outline" className="flex-1 rounded-full" onClick={() => joinSession("Week Reflection Group")}>
                   Join Group
                 </Button>
               </div>
@@ -90,7 +90,7 @@ export default function MeditationPage() {
       <section className="bg-muted/30 py-16">
         <div className="container mx-auto px-4">
           <div className="text-center mb-10">
-            <h2 className="text-3xl font-bold mb-2">Daily Meditation Sessions</h2>
+            <h2 className="text-3xl font-bold mb-2">Daily Reflection Sessions</h2>
             <p className="text-muted-foreground">Structured times throughout the day to pause and connect with God</p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -115,7 +115,7 @@ export default function MeditationPage() {
       {/* Techniques */}
       <section className="container mx-auto px-4 py-16">
         <div className="text-center mb-10">
-          <h2 className="text-3xl font-bold mb-2">Biblical Meditation Techniques</h2>
+          <h2 className="text-3xl font-bold mb-2">Biblical Reflection Techniques</h2>
           <p className="text-muted-foreground">Ancient practices for modern believers — rooted in Scripture</p>
         </div>
         <div className="grid md:grid-cols-2 gap-6">
@@ -151,8 +151,8 @@ export default function MeditationPage() {
       <section className="bg-muted/30 py-16">
         <div className="container mx-auto px-4">
           <div className="text-center mb-10">
-            <h2 className="text-3xl font-bold mb-2">Why Meditate? The Biblical Case</h2>
-            <p className="text-muted-foreground">God directly commands and rewards biblical meditation</p>
+            <h2 className="text-3xl font-bold mb-2">Why Reflect? The Biblical Case</h2>
+            <p className="text-muted-foreground">God directly commands and rewards biblical reflection</p>
           </div>
           <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
             {scriptures.map((s) => (
@@ -172,8 +172,8 @@ export default function MeditationPage() {
         <div className="container mx-auto px-4">
           <ScrollText className="w-10 h-10 mx-auto mb-4 opacity-80" />
           <h2 className="text-3xl font-bold mb-3">Still Your Mind, Hear His Voice</h2>
-          <p className="text-white/75 max-w-xl mx-auto mb-8">In the noise of financial pressure, God's Word brings peace. Start your daily meditation practice today.</p>
-          <Button size="lg" className="bg-white text-primary hover:bg-white/90 font-bold px-10 rounded-full" onClick={joinCommunity}>Start Meditating</Button>
+          <p className="text-white/75 max-w-xl mx-auto mb-8">In the noise of financial pressure, God's Word brings peace. Start your daily reflection practice today.</p>
+          <Button size="lg" className="bg-white text-primary hover:bg-white/90 font-bold px-10 rounded-full" onClick={joinCommunity}>Start Reflecting</Button>
         </div>
       </section>
     </div>

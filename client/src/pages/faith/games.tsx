@@ -234,7 +234,7 @@ function BibleQuizGame() {
                     You scored {score} out of {bibleQuizQuestions.length}.
                   </p>
                   <p className="text-muted-foreground">
-                    Keep playing and meditating on these verses to hide God&apos;s
+                    Keep playing and reflecting on these verses to hide God&apos;s
                     Word in your heart.
                   </p>
                   <Button size="lg" onClick={handleRestart} className="rounded-full">

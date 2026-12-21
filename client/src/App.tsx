@@ -18,12 +18,12 @@ import AuthCallbackPage from "@/pages/auth-callback";
 import GenericPage from "@/pages/generic-page";
 import WorshipPage from "@/pages/faith/worship";
 import ReadingPage from "@/pages/faith/reading";
-import MeditationPage from "@/pages/faith/meditation";
+import ReflectionPage from "@/pages/faith/reflection";
 import GamesPage from "@/pages/faith/games";
 import TestimoniesPage from "@/pages/faith/testimonies";
 import PrayersPage from "@/pages/faith/prayers";
 import GameAlong from "@/pages/game-along";
-import MeditateAlong from "@/pages/meditate-along";
+import ReflectAlong from "@/pages/reflect-along";
 import SingAlong from "@/pages/sing-along";
 import TestimonyAlong from "@/pages/testimony-along";
 import PrayAlong from "@/pages/pray-along";
@@ -46,7 +46,7 @@ function Router() {
         {/* Faith Activities — dedicated rich pages */}
         <Route path="/worship" component={WorshipPage} />
         <Route path="/reading" component={ReadingPage} />
-        <Route path="/meditation" component={MeditationPage} />
+        <Route path="/reflection" component={ReflectionPage} />
         <Route path="/games" component={GamesPage} />
         <Route path="/testimonies" component={TestimoniesPage} />
         <Route path="/prayers" component={PrayersPage} />
@@ -56,7 +56,7 @@ function Router() {
         <Route path="/pray-along" component={PrayAlong} />
         <Route path="/sing-along" component={SingAlong} />
         <Route path="/read-along" component={ReadAlong} />
-        <Route path="/meditate-along" component={MeditateAlong} />
+        <Route path="/reflect-along" component={ReflectAlong} />
         <Route path="/game-along" component={GameAlong} />
 
         <Route path="/tithing" component={TithingPage} />

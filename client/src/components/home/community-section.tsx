@@ -5,7 +5,7 @@ const ACTIVITIES = [
   { href: "/reading", title: "Bible Reading", body: "Daily plans that walk you through Scripture on provision and contentment.", Icon: BookOpen },
   { href: "/worship", title: "Worship", body: "Songs and reflections to begin and end your day in praise.", Icon: Music },
   { href: "/prayers", title: "Prayers", body: "Share requests and stand in agreement with believers around the world.", Icon: HandHeart },
-  { href: "/meditation", title: "Meditation", body: "Quiet, guided time with a single verse to slow down and listen.", Icon: Flame },
+  { href: "/reflection", title: "Reflection", body: "Quiet, guided time with a single verse to slow down and listen.", Icon: Flame },
   { href: "/testimonies", title: "Testimonies", body: "Real stories of debt paid off, needs met and lives changed.", Icon: MessageCircleHeart },
   { href: "/games", title: "Bible Games", body: "Quizzes and word searches to learn the Word with your family.", Icon: Puzzle },
 ];
@@ -14,7 +14,7 @@ const ALONG = [
   { href: "/pray-along", label: "Pray Along" },
   { href: "/sing-along", label: "Sing Along" },
   { href: "/read-along", label: "Read Along" },
-  { href: "/meditate-along", label: "Meditate Along" },
+  { href: "/reflect-along", label: "Reflect Along" },
   { href: "/testimony-along", label: "Testimony Along" },
   { href: "/game-along", label: "Game Along" },
 ];

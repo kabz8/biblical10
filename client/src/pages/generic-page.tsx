@@ -36,9 +36,9 @@ const pageContent: Record<string, any> = {
       { title: "Expert Commentaries", content: "Deep dives into the historical and spiritual context of biblical financial principles by renowned scholars." }
     ]
   },
-  Meditation: {
+  Reflection: {
     icon: <ScrollText className="w-12 h-12 text-primary" />,
-    description: "Practice the art of biblical meditation to find peace, clarity, and divine direction for your life.",
+    description: "Practice the art of biblical reflection to find peace, clarity, and divine direction for your life.",
     sections: [
       { title: "Guided Stillness", content: "Quiet your heart and focus on a single promise from God. Our guided sessions help you filter out the noise of the world." },
       { title: "Word Immersion", content: "Techniques for 'muttering' the Word day and night, allowing it to take root in your subconscious mind." }
@@ -100,9 +100,9 @@ const pageContent: Record<string, any> = {
       { title: "Reading Buddies", content: "Get paired with a partner to keep each other accountable in your daily reading." }
     ]
   },
-  "Meditate Along": {
+  "Reflect Along": {
     icon: <Sparkles className="w-12 h-12 text-primary" />,
-    description: "Live, moderated meditation sessions to keep your mind stayed on Christ.",
+    description: "Live, moderated reflection sessions to keep your mind stayed on Christ.",
     sections: [
       { title: "Morning Stillness", content: "A 10-minute live session every morning at 6:00 AM to set the tone for your day." },
       { title: "Theme of the Week", content: "Focusing this week on: 'The Peace that Passes Understanding'." }

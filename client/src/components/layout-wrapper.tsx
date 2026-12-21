@@ -26,7 +26,7 @@ const LANGUAGES = [
 const FAITH_LINKS = [
   { href: '/worship', label: 'Worship' },
   { href: '/reading', label: 'Bible Reading' },
-  { href: '/meditation', label: 'Meditation' },
+  { href: '/reflection', label: 'Reflection' },
   { href: '/prayers', label: 'Prayers' },
   { href: '/testimonies', label: 'Testimonies' },
   { href: '/games', label: 'Bible Games' },
@@ -36,7 +36,7 @@ const ALONG_LINKS = [
   { href: '/pray-along', label: 'Pray Along' },
   { href: '/sing-along', label: 'Sing Along' },
   { href: '/read-along', label: 'Read Along' },
-  { href: '/meditate-along', label: 'Meditate Along' },
+  { href: '/reflect-along', label: 'Reflect Along' },
   { href: '/testimony-along', label: 'Testimony Along' },
   { href: '/game-along', label: 'Game Along' },
 ];
