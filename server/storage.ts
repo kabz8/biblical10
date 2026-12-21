@@ -6,7 +6,7 @@ import {
 } from "@shared/schema";
 import { z } from "zod";
 import { createInsertSchema } from "drizzle-zod";
-import { eq, and } from "drizzle-orm";
+import { eq, and, asc, inArray } from "drizzle-orm";
 
 type InsertTrack = typeof tracks.$inferInsert;
 type InsertCourse = typeof courses.$inferInsert;
@@ -58,7 +58,16 @@ export class DatabaseStorage implements IStorage {
 
   async getCourseBySlug(slug: string): Promise<Course | undefined> {
     const [course] = await db.select().from(courses).where(eq(courses.slug, slug));
-    return course;
+    if (!course) return undefined;
+    const courseModules = await db.select().from(modules).where(eq(modules.courseId, course.id)).orderBy(asc(modules.order));
+    const moduleIds = courseModules.map((m) => m.id);
+    const courseLessons = moduleIds.length
+      ? await db.select().from(lessons).where(inArray(lessons.moduleId, moduleIds)).orderBy(asc(lessons.order))
+      : [];
+    return {
+      ...course,
+      modules: courseModules.map((m) => ({ ...m, lessons: courseLessons.filter((l) => l.moduleId === m.id) })),
+    } as Course;
   }
 
   async createCourse(course: InsertCourse): Promise<Course> {

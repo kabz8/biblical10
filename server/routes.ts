@@ -148,7 +148,38 @@ export async function registerRoutes(
         await db.insert(coursesTable).values({ ...rest, trackId, isPublished: true }).onConflictDoUpdate({ target: coursesTable.slug, set: { title: rest.title, description: rest.description, price: rest.price } });
       }
 
-      console.log("[seed] Database upserted: 4 tracks, 6 courses.");
+      const { modules: modulesTable, lessons: lessonsTable } = await import("@shared/schema");
+      const { eq } = await import("drizzle-orm");
+      const placeholderModules = [
+        { title: "Getting Started", description: "Orientation, course goals, and the biblical foundation for what you will learn.", lessons: ["Welcome and how this course works", "The heart of a faithful steward", "Setting your personal goals"] },
+        { title: "Core Biblical Principles", description: "What Scripture teaches on this topic and how to apply it today.", lessons: ["What the Bible says", "Common misconceptions", "Case study: wisdom in action"] },
+        { title: "Putting It Into Practice", description: "Hands-on exercises, worksheets, and tools to build new habits.", lessons: ["Guided practical exercise", "Tools and templates", "Reflection and prayer"] },
+        { title: "Next Steps", description: "Sustain what you have learned and plan your continued growth.", lessons: ["Building lasting habits", "Course review", "Final reflection and commitment"] },
+      ];
+
+      const allCourses = await storage.getCourses();
+      let seededModules = 0;
+      for (const course of allCourses) {
+        const existing = await db.select({ id: modulesTable.id }).from(modulesTable).where(eq(modulesTable.courseId, course.id)).limit(1);
+        if (existing.length) continue;
+        for (let mi = 0; mi < placeholderModules.length; mi++) {
+          const m = placeholderModules[mi];
+          const [mod] = await db.insert(modulesTable).values({ courseId: course.id, title: m.title, description: m.description, order: mi + 1 }).returning();
+          await db.insert(lessonsTable).values(
+            m.lessons.map((title: string, li: number) => ({
+              moduleId: mod.id,
+              title,
+              content: "Lesson content coming soon.",
+              duration: 600,
+              order: li + 1,
+              isFreePreview: mi === 0 && li === 0,
+            }))
+          );
+          seededModules++;
+        }
+      }
+
+      console.log(`[seed] Database upserted: 4 tracks, 6 courses, ${seededModules} new placeholder modules.`);
     } catch (error) {
       console.error("Database seeding failed:", error);
     }
