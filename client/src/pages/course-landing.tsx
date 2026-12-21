@@ -1,5 +1,5 @@
 import { useRoute, useLocation } from "wouter";
-import heroImage from "@assets/image-d0880f05-f98b-4eea-8032-aa40c8dd1af7.png";
+import heroImage from "@assets/7323_1752152530250-30yzAfBJ_1772459664361.jpg";
 import { useCourse } from "@/hooks/use-courses";
 import { useCreateEnrollment, useEnrollments } from "@/hooks/use-enrollments";
 import { useAuth } from "@/hooks/use-auth";

@@ -27,6 +27,7 @@ import SingAlong from "@/pages/sing-along";
 import TestimonyAlong from "@/pages/testimony-along";
 import PrayAlong from "@/pages/pray-along";
 import ReadAlong from "@/pages/read-along";
+import TithingPage from "@/pages/tithing";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -55,6 +56,8 @@ function Router() {
         <Route path="/read-along" component={ReadAlong} />
         <Route path="/meditate-along" component={MeditateAlong} />
         <Route path="/game-along" component={GameAlong} />
+
+        <Route path="/tithing" component={TithingPage} />
 
         {/* Other */}
         <Route path="/donate"><GenericPage title="Donate" /></Route>
