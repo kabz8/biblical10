@@ -14,6 +14,7 @@ import Dashboard from "@/pages/dashboard";
 import CoursePlayer from "@/pages/course-player";
 import AdminDashboard from "@/pages/admin-dashboard";
 import AuthPage from "@/pages/auth-page";
+import AuthCallbackPage from "@/pages/auth-callback";
 import GenericPage from "@/pages/generic-page";
 import WorshipPage from "@/pages/faith/worship";
 import ReadingPage from "@/pages/faith/reading";
@@ -27,6 +28,7 @@ import SingAlong from "@/pages/sing-along";
 import TestimonyAlong from "@/pages/testimony-along";
 import PrayAlong from "@/pages/pray-along";
 import ReadAlong from "@/pages/read-along";
+import TithingPage from "@/pages/tithing";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -35,6 +37,7 @@ function Router() {
       <Switch>
         <Route path="/" component={Home} />
         <Route path="/auth" component={AuthPage} />
+        <Route path="/auth/callback" component={AuthCallbackPage} />
         <Route path="/courses/:slug" component={CourseLanding} />
         <Route path="/dashboard" component={Dashboard} />
         <Route path="/learn/:slug" component={CoursePlayer} />
@@ -55,6 +58,8 @@ function Router() {
         <Route path="/read-along" component={ReadAlong} />
         <Route path="/meditate-along" component={MeditateAlong} />
         <Route path="/game-along" component={GameAlong} />
+
+        <Route path="/tithing" component={TithingPage} />
 
         {/* Other */}
         <Route path="/donate"><GenericPage title="Donate" /></Route>

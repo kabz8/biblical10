@@ -64,6 +64,9 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
         </DropdownMenuContent>
       </DropdownMenu>
 
+      <Link href="/tithing" className={`${mobile ? 'py-2 block' : ''} text-sm font-bold text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap ${location === '/tithing' ? 'text-primary' : ''}`}>
+        Tithing
+      </Link>
       <Link href="/games" className={`${mobile ? 'py-2 block' : ''} text-sm font-bold text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap ${location === '/games' ? 'text-primary' : ''}`}>
         Games
       </Link>
@@ -241,6 +244,7 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
               <ul className="space-y-3 text-sm text-muted-foreground">
                 <li><Link href="/testimonies" className="hover:text-primary transition-colors">Testimonies</Link></li>
                 <li><Link href="/prayers" className="hover:text-primary transition-colors">Prayers</Link></li>
+                <li><Link href="/tithing" className="hover:text-primary transition-colors">Tithing & Giving</Link></li>
                 <li><Link href="/donate" className="hover:text-primary transition-colors">Donate</Link></li>
               </ul>
               <h4 className="font-bold text-lg mt-8 mb-6">Along Activities</h4>

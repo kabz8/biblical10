@@ -27,11 +27,13 @@ export default defineConfig({
     },
   },
   root: path.resolve(import.meta.dirname, "client"),
+  envPrefix: ["VITE_", "NEXT_PUBLIC_"],
   build: {
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,
   },
   server: {
+    allowedHosts: ["sb-2r425a3nsmpb.vercel.run"],
     fs: {
       strict: true,
       deny: ["**/.*"],
