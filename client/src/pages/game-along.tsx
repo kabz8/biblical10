@@ -1,3 +1,4 @@
+import { JoinButton } from "@/components/join-button";
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -97,12 +98,12 @@ export default function GameAlong() {
                   <div className="flex justify-between"><span>Host:</span><span className="font-medium text-foreground">{s.host}</span></div>
                   <div className="flex justify-between"><span>Status:</span><span className="font-medium text-green-600">{s.status}</span></div>
                 </div>
-                <Button
+                <JoinButton
+                  itemKey={s.title}
                   className={`w-full text-white font-bold rounded-full ${s.actionStyle}`}
-                  onClick={() => joinSession(s.title)}
                 >
                   {s.action}
-                </Button>
+                </JoinButton>
               </CardContent>
             </Card>
           ))}
@@ -133,12 +134,13 @@ export default function GameAlong() {
                     <div className="flex justify-between"><span className="text-muted-foreground">Registered:</span><span>{t.registered}</span></div>
                     <div className="flex justify-between"><span className="text-muted-foreground">Registration Ends:</span><span>{t.ends}</span></div>
                   </div>
-                  <Button
+                  <JoinButton
+                    itemKey={t.title}
+                    kind="register"
                     className="w-full font-bold rounded-full"
-                    onClick={() => registerTournament(t.title)}
                   >
                     <Trophy className="w-4 h-4 mr-2" />Register for Tournament
-                  </Button>
+                  </JoinButton>
                 </CardContent>
               </Card>
             ))}

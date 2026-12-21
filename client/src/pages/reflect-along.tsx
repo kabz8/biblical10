@@ -1,3 +1,4 @@
+import { JoinButton } from "@/components/join-button";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -110,9 +111,9 @@ export default function ReflectAlong() {
                 <Button variant="outline" className="flex-1 rounded-full" onClick={() => startActivity("Scheduled Reflection")}>
                   <Clock className="w-4 h-4 mr-2" />Schedule for Later
                 </Button>
-                <Button variant="outline" className="flex-1 rounded-full" onClick={() => joinSession("Group Reflection")}>
+                <JoinButton itemKey="Group Reflection" variant="outline" className="flex-1 rounded-full">
                   <Users className="w-4 h-4 mr-2" />Join Group Session
-                </Button>
+                </JoinButton>
               </div>
             </CardContent>
           </Card>
@@ -166,7 +167,7 @@ export default function ReflectAlong() {
               </div>
               <div className="text-right">
                 <div className="text-xs text-muted-foreground mb-1"><Users className="w-3 h-3 inline mr-1" />{s.joined} joined</div>
-                <Button size="sm" className="bg-green-600 hover:bg-green-700 rounded-full font-bold" onClick={() => joinSession(s.title)}>Join</Button>
+                <JoinButton itemKey={s.title} size="sm" className="bg-green-600 hover:bg-green-700 rounded-full font-bold">Join</JoinButton>
               </div>
             </div>
           ))}

@@ -29,9 +29,13 @@ export default function CourseLanding() {
   }
 
   if (!course) {
-    // If we somehow got an invalid slug, gently send people back to home
-    navigate("/");
-    return <div className="min-h-screen flex items-center justify-center">Course not found.</div>;
+    return (
+      <div className="min-h-[60vh] flex flex-col items-center justify-center gap-4 px-4 text-center">
+        <h1 className="text-2xl font-bold">Course not found</h1>
+        <p className="text-muted-foreground">We couldn&apos;t find that course.</p>
+        <Button onClick={() => navigate("/")} className="rounded-full">Browse all courses</Button>
+      </div>
+    );
   }
 
   const isEnrolled = enrollments?.some((e: any) => e.courseId === course.id);

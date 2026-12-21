@@ -1,3 +1,4 @@
+import { JoinButton } from "@/components/join-button";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -91,7 +92,7 @@ export default function PrayersPage() {
               <Globe className="w-10 h-10 text-primary mx-auto mb-3" />
               <h4 className="font-bold mb-2">Join Global Prayer</h4>
               <p className="text-xs text-muted-foreground mb-4">Thousands praying in agreement daily. Your prayer matters.</p>
-              <Button className="w-full rounded-full font-bold" onClick={() => joinSession("Global Prayer Hour")}>Join Now</Button>
+              <JoinButton itemKey="Global Prayer Hour" className="w-full rounded-full font-bold">Join Now</JoinButton>
             </CardContent>
           </Card>
         </div>
@@ -122,9 +123,9 @@ export default function PrayersPage() {
                     <div className="flex items-center gap-1.5 text-muted-foreground"><Clock className="w-3 h-3" />{group.frequency}</div>
                     <div className="flex items-center gap-1.5 text-muted-foreground"><BookOpen className="w-3 h-3" />{group.verse}</div>
                   </div>
-                  <Button size="sm" className="w-full rounded-full font-bold" disabled={!group.open} onClick={() => joinSession(group.title)}>
+                  <JoinButton itemKey={group.title} size="sm" className="w-full rounded-full font-bold" disabled={!group.open}>
                     {group.open ? "Join Group" : "Group Full"}
-                  </Button>
+                  </JoinButton>
                 </CardContent>
               </Card>
             ))}

@@ -1,3 +1,4 @@
+import { JoinButton } from "@/components/join-button";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -97,9 +98,9 @@ export default function ReadAlong() {
                   <Users className="w-4 h-4" />{book.participants} readers
                   <Badge variant="outline" className="ml-auto text-xs">{book.discussion}</Badge>
                 </div>
-                <Button className="w-full font-bold rounded-full" onClick={() => joinSession(`${book.title} Book Club`)}>
+                <JoinButton itemKey={`${book.title} Book Club`} className="w-full font-bold rounded-full">
                   Join This Book Club
-                </Button>
+                </JoinButton>
               </CardContent>
             </Card>
           ))}
@@ -123,9 +124,9 @@ export default function ReadAlong() {
                     <div className="flex justify-between"><span className="text-muted-foreground">Starts:</span><span>{book.starts}</span></div>
                     <div className="flex justify-between"><span className="text-muted-foreground">Spots:</span><span>{book.enrolled}/{book.spots}</span></div>
                   </div>
-                  <Button className="w-full font-bold rounded-full" onClick={() => registerTournament(book.title)}>
+                  <JoinButton itemKey={book.title} kind="register" className="w-full font-bold rounded-full">
                     Register
-                  </Button>
+                  </JoinButton>
                 </CardContent>
               </Card>
             ))}

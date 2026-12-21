@@ -1,3 +1,4 @@
+import { JoinButton } from "@/components/join-button";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -124,9 +125,9 @@ export default function SingAlong() {
                 <div className="flex items-center gap-2 mb-5 text-sm text-muted-foreground">
                   <Users className="w-4 h-4" />{s.participants} singing now
                 </div>
-                <Button className="w-full font-bold rounded-full" onClick={() => joinSession(s.title)}>
+                <JoinButton itemKey={s.title} className="w-full font-bold rounded-full">
                   <Play className="w-4 h-4 mr-2" />Join Session
-                </Button>
+                </JoinButton>
               </CardContent>
             </Card>
           ))}

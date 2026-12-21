@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { api, buildUrl } from "@shared/routes";
+import { getStaticCourse } from "@/data/course-details";
 
 export function useCourses() {
   return useQuery({
@@ -19,13 +20,19 @@ export function useCourse(slug: string) {
     queryFn: async () => {
       if (!slug) return null;
       const url = buildUrl(api.courses.get.path, { slug });
-      const res = await fetch(url, { credentials: "include" });
-      if (res.status === 404) return null;
-      if (!res.ok) throw new Error("Failed to fetch course");
-      const data = await res.json();
-      // Bypassing strict Zod parse here as it's a complex relational object
-      // which we typed as z.custom<any>() in schema
-      return data; 
+      try {
+        const res = await fetch(url, { credentials: "include" });
+        if (res.ok) {
+          // Bypassing strict Zod parse here as it's a complex relational object
+          // which we typed as z.custom<any>() in schema
+          return await res.json();
+        }
+      } catch {
+        // fall through to the bundled catalogue
+      }
+      // The home page lists courses from the bundled catalogue, so a course
+      // the API can't serve (no database, or not seeded yet) still opens.
+      return getStaticCourse(slug);
     },
     enabled: !!slug,
   });

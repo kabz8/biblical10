@@ -1,3 +1,4 @@
+import { JoinButton } from "@/components/join-button";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -97,9 +98,9 @@ export default function PrayAlong() {
                 <div className="flex items-center justify-center gap-1 text-xs text-muted-foreground mb-5">
                   <Clock className="w-3.5 h-3.5" />{s.time}
                 </div>
-                <Button className="w-full font-bold rounded-full" onClick={() => joinSession(s.title)}>
+                <JoinButton itemKey={s.title} className="w-full font-bold rounded-full">
                   <Play className="w-4 h-4 mr-2" />Join Prayer
-                </Button>
+                </JoinButton>
               </CardContent>
             </Card>
           ))}

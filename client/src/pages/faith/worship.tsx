@@ -1,3 +1,4 @@
+import { JoinButton } from "@/components/join-button";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -84,9 +85,9 @@ export default function WorshipPage() {
                 <div className="flex items-center justify-center gap-1.5 text-sm text-muted-foreground mb-5">
                   <Users className="w-4 h-4" />{s.viewers.toLocaleString()} attend
                 </div>
-                <Button className="w-full font-bold rounded-full" onClick={() => joinSession(s.title)}>
+                <JoinButton itemKey={s.title} className="w-full font-bold rounded-full">
                   <Play className="w-4 h-4 mr-2" />Join Worship
-                </Button>
+                </JoinButton>
               </CardContent>
             </Card>
           ))}

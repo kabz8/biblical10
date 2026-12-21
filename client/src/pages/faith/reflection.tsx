@@ -1,3 +1,4 @@
+import { JoinButton } from "@/components/join-button";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -77,9 +78,9 @@ export default function ReflectionPage() {
                 <Button className="flex-1 font-bold rounded-full" onClick={() => startActivity("Week Reflection Series")}>
                   <Play className="w-4 h-4 mr-2" />Start Series
                 </Button>
-                <Button variant="outline" className="flex-1 rounded-full" onClick={() => joinSession("Week Reflection Group")}>
+                <JoinButton itemKey="Week Reflection Group" variant="outline" className="flex-1 rounded-full">
                   Join Group
-                </Button>
+                </JoinButton>
               </div>
             </CardContent>
           </Card>
@@ -102,9 +103,9 @@ export default function ReflectionPage() {
                   <p className="text-xs text-primary font-medium mb-1">{s.verse}</p>
                   <Badge variant="outline" className="text-xs mb-2">{s.theme}</Badge>
                   <p className="text-xs text-muted-foreground mb-4">{s.duration} · {s.participants} attending</p>
-                  <Button size="sm" className="w-full rounded-full font-bold" onClick={() => joinSession(s.title)}>
+                  <JoinButton itemKey={s.title} size="sm" className="w-full rounded-full font-bold">
                     Join
-                  </Button>
+                  </JoinButton>
                 </CardContent>
               </Card>
             ))}

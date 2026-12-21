@@ -57,6 +57,15 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     setIsMobileMenuOpen(false);
+    // Every route change starts at the top, unless linking to an in-page anchor.
+    const hash = window.location.hash;
+    if (hash) {
+      requestAnimationFrame(() => {
+        document.getElementById(hash.slice(1))?.scrollIntoView();
+      });
+    } else {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    }
   }, [location]);
 
   const toggleLang = (lng: string) => i18n.changeLanguage(lng);
