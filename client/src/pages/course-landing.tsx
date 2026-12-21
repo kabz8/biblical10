@@ -4,6 +4,7 @@ import { useCourse } from "@/hooks/use-courses";
 import { useCreateEnrollment, useEnrollments } from "@/hooks/use-enrollments";
 import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { CheckCircle2, PlayCircle, Lock, Unlock, Zap, Trophy, Shield } from "lucide-react";
 import { motion, useScroll, useTransform } from "framer-motion";
